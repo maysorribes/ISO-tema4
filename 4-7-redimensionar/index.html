@@ -1,0 +1,1220 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Apuntes del Tema 4 de Implantación de Sistemas Operativos">
+      
+      
+      
+        <link rel="canonical" href="https://maysorribes.github.io/iso-tema4/4-7-redimensionar/">
+      
+      
+        <link rel="prev" href="../4-6-ordenes-lvm/">
+      
+      
+        <link rel="next" href="../4-8-snapshots/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>4.7 Redimensionar volúmenes - ISO · Tema 4 · Gestión del almacenamiento en Linux</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#47-redimensionar-volumenes" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="ISO · Tema 4 · Gestión del almacenamiento en Linux" class="md-header__button md-logo" aria-label="ISO · Tema 4 · Gestión del almacenamiento en Linux" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ISO · Tema 4 · Gestión del almacenamiento en Linux
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4.7 Redimensionar volúmenes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ISO · Tema 4 · Gestión del almacenamiento en Linux" class="md-nav__button md-logo" aria-label="ISO · Tema 4 · Gestión del almacenamiento en Linux" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ISO · Tema 4 · Gestión del almacenamiento en Linux
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte 1 · RAID
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte 1 · RAID
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4-1-discos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.1 Discos y particiones en Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4-2-raid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.2 Qué es RAID
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4-3-niveles-raid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.3 Niveles de RAID
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4-4-mdadm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.4 RAID por software con mdadm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte 2 · LVM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte 2 · LVM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4-5-lvm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.5 Qué es LVM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4-6-ordenes-lvm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.6 Órdenes de LVM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.7 Redimensionar volúmenes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.7 Redimensionar volúmenes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#volumen-logico-y-sistema-de-archivos-dos-tamanos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Volumen lógico y sistema de archivos: dos tamaños
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ampliar-un-grupo-de-volumenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ampliar un grupo de volúmenes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ampliar-un-volumen-logico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ampliar un volumen lógico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reducir-un-volumen-logico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reducir un volumen lógico
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reducir un volumen lógico">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#con-la-opcion-r-recomendado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Con la opción -r (recomendado)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-a-paso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso a paso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retirar-un-disco-de-un-grupo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retirar un disco de un grupo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejercicios
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4-8-snapshots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.8 Instantáneas (snapshots)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#volumen-logico-y-sistema-de-archivos-dos-tamanos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Volumen lógico y sistema de archivos: dos tamaños
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ampliar-un-grupo-de-volumenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ampliar un grupo de volúmenes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ampliar-un-volumen-logico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ampliar un volumen lógico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reducir-un-volumen-logico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reducir un volumen lógico
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reducir un volumen lógico">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#con-la-opcion-r-recomendado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Con la opción -r (recomendado)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paso-a-paso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso a paso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retirar-un-disco-de-un-grupo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retirar un disco de un grupo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejercicios
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="47-redimensionar-volumenes">4.7 Redimensionar volúmenes<a class="headerlink" href="#47-redimensionar-volumenes" title="Permanent link">&para;</a></h1>
+<p>La gran ventaja de LVM es que el espacio se puede <strong>cambiar después</strong>. En este apartado veremos cómo ampliar un grupo con un disco nuevo, cómo ampliar y reducir volúmenes lógicos y cómo retirar un disco de un grupo.</p>
+<h2 id="volumen-logico-y-sistema-de-archivos-dos-tamanos">Volumen lógico y sistema de archivos: dos tamaños<a class="headerlink" href="#volumen-logico-y-sistema-de-archivos-dos-tamanos" title="Permanent link">&para;</a></h2>
+<p>Un volumen lógico formateado tiene <strong>dos tamaños</strong>: el del <strong>volumen</strong> (el "contenedor") y el del <strong>sistema de archivos</strong> que hay dentro. Al redimensionar hay que cambiar <strong>los dos</strong>, y en el orden correcto:</p>
+<ul>
+<li>Para <strong>ampliar</strong>: primero el volumen, después el sistema de archivos.</li>
+<li>Para <strong>reducir</strong>: primero el sistema de archivos, después el volumen.</li>
+</ul>
+<p>Si se reduce el volumen sin reducir antes el sistema de archivos, se pierden datos.</p>
+<div class="admonition tip">
+<p class="admonition-title">La opción <code>-r</code></p>
+<p><code>lvextend</code>, <code>lvreduce</code> y <code>lvresize</code> tienen la opción <strong><code>-r</code></strong> (<code>--resizefs</code>), que redimensiona a la vez el volumen y su sistema de archivos, en el orden correcto. Es la forma más segura de hacerlo.</p>
+</div>
+<h2 id="ampliar-un-grupo-de-volumenes">Ampliar un grupo de volúmenes<a class="headerlink" href="#ampliar-un-grupo-de-volumenes" title="Permanent link">&para;</a></h2>
+<p>Si un grupo se queda sin espacio, se le añade un disco nuevo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>pvcreate<span class="w"> </span>/dev/sdd
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>$<span class="w"> </span>sudo<span class="w"> </span>vgextend<span class="w"> </span>datos<span class="w"> </span>/dev/sdd
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>$<span class="w"> </span>sudo<span class="w"> </span>vgs<span class="w">                       </span><span class="c1"># VFree ha aumentado</span>
+</code></pre></div>
+<h2 id="ampliar-un-volumen-logico">Ampliar un volumen lógico<a class="headerlink" href="#ampliar-un-volumen-logico" title="Permanent link">&para;</a></h2>
+<p>Primero se comprueba que el grupo tiene espacio libre:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>vgs<span class="w"> </span>datos
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>VG<span class="w">    </span><span class="c1">#PV #LV #SN Attr   VSize VFree</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span>datos<span class="w">   </span><span class="m">3</span><span class="w">   </span><span class="m">2</span><span class="w">   </span><span class="m">0</span><span class="w"> </span>wz--n-<span class="w"> </span><span class="m">2</span>,99g<span class="w"> </span><span class="m">1</span>,20g
+</code></pre></div>
+<p>Después se amplía el volumen y su sistema de archivos. Se puede hacer <strong>con el volumen montado y en uso</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Ampliar en 500 MB, volumen y sistema de archivos a la vez</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>$<span class="w"> </span>sudo<span class="w"> </span>lvextend<span class="w"> </span>-r<span class="w"> </span>-L<span class="w"> </span>+500M<span class="w"> </span>/dev/datos/lvhome
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Dejarlo exactamente en 2 GB</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>$<span class="w"> </span>sudo<span class="w"> </span>lvextend<span class="w"> </span>-r<span class="w"> </span>-L<span class="w"> </span>2G<span class="w"> </span>/dev/datos/lvhome
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># Darle todo el espacio libre del grupo</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>$<span class="w"> </span>sudo<span class="w"> </span>lvextend<span class="w"> </span>-r<span class="w"> </span>-l<span class="w"> </span>+100%FREE<span class="w"> </span>/dev/datos/lvhome
+</code></pre></div>
+<p>Fíjate en la diferencia: <code>-L +500M</code> <strong>suma</strong> 500 MB al tamaño actual; <code>-L 2G</code> deja el volumen <strong>en</strong> 2 GB.</p>
+<p>Si no se usa <code>-r</code>, hay que ampliar el sistema de archivos después, con la orden que corresponda a su tipo:</p>
+<table>
+<thead>
+<tr>
+<th>Sistema de archivos</th>
+<th>Orden para ampliarlo</th>
+<th>¿En caliente (montado)?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ext2, ext3, ext4</td>
+<td><code>resize2fs /dev/datos/lvhome</code></td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>XFS</td>
+<td><code>xfs_growfs /punto/de/montaje</code></td>
+<td>Sí (<strong>debe</strong> estar montado)</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>lvextend<span class="w"> </span>-L<span class="w"> </span>+500M<span class="w"> </span>/dev/datos/lvhome
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>$<span class="w"> </span>sudo<span class="w"> </span>resize2fs<span class="w"> </span>/dev/datos/lvhome
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>$<span class="w"> </span>df<span class="w"> </span>-h<span class="w"> </span>/home
+</code></pre></div>
+<h2 id="reducir-un-volumen-logico">Reducir un volumen lógico<a class="headerlink" href="#reducir-un-volumen-logico" title="Permanent link">&para;</a></h2>
+<p>Reducir es más delicado:</p>
+<ul>
+<li><strong>Solo se puede con ext2/3/4</strong>. <strong>XFS no se puede reducir</strong>: habría que hacer una copia, crear un volumen más pequeño y restaurar.</li>
+<li>El sistema de archivos ext4 <strong>debe estar desmontado</strong> para reducirlo.</li>
+<li>El nuevo tamaño tiene que ser <strong>mayor que lo que ocupan los datos</strong>.</li>
+</ul>
+<div class="admonition danger">
+<p class="admonition-title">Haz una copia antes de reducir</p>
+<p>Un error al reducir un volumen hace perder datos. Antes de hacerlo, copia la información importante.</p>
+</div>
+<h3 id="con-la-opcion-r-recomendado">Con la opción -r (recomendado)<a class="headerlink" href="#con-la-opcion-r-recomendado" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>umount<span class="w"> </span>/srv/web
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>$<span class="w"> </span>sudo<span class="w"> </span>lvreduce<span class="w"> </span>-r<span class="w"> </span>-L<span class="w"> </span>300M<span class="w"> </span>/dev/datos/lvweb
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>$<span class="w"> </span>sudo<span class="w"> </span>mount<span class="w"> </span>/srv/web
+</code></pre></div>
+<p><code>lvreduce -r</code> comprueba el sistema de archivos, lo reduce y después reduce el volumen.</p>
+<h3 id="paso-a-paso">Paso a paso<a class="headerlink" href="#paso-a-paso" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>umount<span class="w"> </span>/srv/web
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>$<span class="w"> </span>sudo<span class="w"> </span>e2fsck<span class="w"> </span>-f<span class="w"> </span>/dev/datos/lvweb<span class="w">            </span><span class="c1"># comprobar el sistema de archivos (obligatorio)</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>$<span class="w"> </span>sudo<span class="w"> </span>resize2fs<span class="w"> </span>/dev/datos/lvweb<span class="w"> </span>300M<span class="w">       </span><span class="c1"># 1º reducir el sistema de archivos</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>$<span class="w"> </span>sudo<span class="w"> </span>lvreduce<span class="w"> </span>-L<span class="w"> </span>300M<span class="w"> </span>/dev/datos/lvweb<span class="w">     </span><span class="c1"># 2º reducir el volumen al MISMO tamaño</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>$<span class="w"> </span>sudo<span class="w"> </span>mount<span class="w"> </span>/srv/web
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>$<span class="w"> </span>df<span class="w"> </span>-h<span class="w"> </span>/srv/web
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">¿Y si es la raíz o /home?</p>
+<p>Un volumen que no se puede desmontar porque el sistema lo está usando (como <code>/</code>) solo se puede reducir arrancando desde un <em>live</em> USB o en modo rescate. Con los sistemas antiguos (SysVinit) se usaba <code>telinit 1</code> para pasar a modo monousuario; con systemd el equivalente es <code>systemctl rescue</code>.</p>
+</div>
+<h2 id="retirar-un-disco-de-un-grupo">Retirar un disco de un grupo<a class="headerlink" href="#retirar-un-disco-de-un-grupo" title="Permanent link">&para;</a></h2>
+<p>Para quitar un disco de un grupo (por ejemplo, porque se va a sustituir), primero hay que <strong>mover sus datos</strong> a los otros discos del grupo con <code>pvmove</code>. Los demás discos deben tener espacio libre suficiente.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>pvs<span class="w">                          </span><span class="c1"># ver cuánto ocupa el disco</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>$<span class="w"> </span>sudo<span class="w"> </span>pvmove<span class="w"> </span>/dev/sdb<span class="w">              </span><span class="c1"># mover sus extents a otros discos del grupo</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>$<span class="w"> </span>sudo<span class="w"> </span>vgreduce<span class="w"> </span>datos<span class="w"> </span>/dev/sdb<span class="w">      </span><span class="c1"># sacar el disco del grupo</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>$<span class="w"> </span>sudo<span class="w"> </span>pvremove<span class="w"> </span>/dev/sdb<span class="w">            </span><span class="c1"># quitarle la marca de LVM</span>
+</code></pre></div>
+<p><code>pvmove</code> funciona con los volúmenes montados y en uso, y puede tardar.</p>
+<h2 id="resumen">Resumen<a class="headerlink" href="#resumen" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Quiero...</th>
+<th>Orden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Añadir un disco a un grupo</td>
+<td><code>pvcreate /dev/sdd</code> y <code>vgextend datos /dev/sdd</code></td>
+</tr>
+<tr>
+<td>Ampliar un LV y su sistema de archivos</td>
+<td><code>lvextend -r -L +1G /dev/datos/lv</code></td>
+</tr>
+<tr>
+<td>Darle a un LV todo el espacio libre</td>
+<td><code>lvextend -r -l +100%FREE /dev/datos/lv</code></td>
+</tr>
+<tr>
+<td>Ampliar solo un ext4</td>
+<td><code>resize2fs /dev/datos/lv</code></td>
+</tr>
+<tr>
+<td>Ampliar solo un XFS</td>
+<td><code>xfs_growfs /punto/de/montaje</code></td>
+</tr>
+<tr>
+<td>Reducir un LV con ext4</td>
+<td>desmontar y <code>lvreduce -r -L 1G /dev/datos/lv</code></td>
+</tr>
+<tr>
+<td>Quitar un disco de un grupo</td>
+<td><code>pvmove /dev/sdb</code>, <code>vgreduce datos /dev/sdb</code> y <code>pvremove /dev/sdb</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="ejercicios">Ejercicios<a class="headerlink" href="#ejercicios" title="Permanent link">&para;</a></h2>
+<p>Parte del grupo <code>vgdatos</code> (con <code>sdb</code> y <code>sdc</code>) y el volumen <code>lvdocs</code> montado en <code>/datos/docs</code> del apartado anterior. Si no los tienes, créalos de nuevo.</p>
+<p><strong>1.</strong> Crea un fichero de 200 MB en <code>/datos/docs</code> con <code>sudo fallocate -l 200M /datos/docs/grande.bin</code>. Amplía <code>lvdocs</code> en 300 MB y su sistema de archivos a la vez, sin desmontarlo. Compruébalo con <code>df -h</code>.</p>
+<details class="success">
+<summary>Solución</summary>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>fallocate<span class="w"> </span>-l<span class="w"> </span>200M<span class="w"> </span>/datos/docs/grande.bin
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>$<span class="w"> </span>df<span class="w"> </span>-h<span class="w"> </span>/datos/docs
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>$<span class="w"> </span>sudo<span class="w"> </span>lvextend<span class="w"> </span>-r<span class="w"> </span>-L<span class="w"> </span>+300M<span class="w"> </span>/dev/vgdatos/lvdocs
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>$<span class="w"> </span>df<span class="w"> </span>-h<span class="w"> </span>/datos/docs
+</code></pre></div>
+El tamaño aumenta unos 300 MB y el fichero sigue ahí.</p>
+</details>
+<p><strong>2.</strong> Repite la ampliación, ahora en dos pasos (primero el volumen y después el sistema de archivos). ¿Qué ves en <code>df -h</code> entre un paso y otro?</p>
+<details class="success">
+<summary>Solución</summary>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>lvextend<span class="w"> </span>-L<span class="w"> </span>+100M<span class="w"> </span>/dev/vgdatos/lvdocs
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>$<span class="w"> </span>df<span class="w"> </span>-h<span class="w"> </span>/datos/docs<span class="w">                  </span><span class="c1"># todavía no ha cambiado</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>$<span class="w"> </span>sudo<span class="w"> </span>resize2fs<span class="w"> </span>/dev/vgdatos/lvdocs
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>$<span class="w"> </span>df<span class="w"> </span>-h<span class="w"> </span>/datos/docs<span class="w">                  </span><span class="c1"># ahora sí</span>
+</code></pre></div>
+<code>df</code> muestra el tamaño del <strong>sistema de archivos</strong>. Hasta que no se ejecuta <code>resize2fs</code>, el volumen es más grande pero el sistema de archivos no lo aprovecha.</p>
+</details>
+<p><strong>3.</strong> El grupo se ha quedado sin espacio. Añádele el disco <code>sdd</code> y dale a <code>lvdocs</code> todo el espacio libre.</p>
+<details class="success">
+<summary>Solución</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>pvcreate<span class="w"> </span>/dev/sdd
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>$<span class="w"> </span>sudo<span class="w"> </span>vgextend<span class="w"> </span>vgdatos<span class="w"> </span>/dev/sdd
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>$<span class="w"> </span>sudo<span class="w"> </span>lvextend<span class="w"> </span>-r<span class="w"> </span>-l<span class="w"> </span>+100%FREE<span class="w"> </span>/dev/vgdatos/lvdocs
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>$<span class="w"> </span>sudo<span class="w"> </span>vgs<span class="w"> </span><span class="p">;</span><span class="w"> </span>df<span class="w"> </span>-h<span class="w"> </span>/datos/docs
+</code></pre></div>
+</details>
+<p><strong>4.</strong> Reduce <code>lvdocs</code> a 600 MB sin perder el fichero <code>grande.bin</code>.</p>
+<details class="success">
+<summary>Solución</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>umount<span class="w"> </span>/datos/docs
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>$<span class="w"> </span>sudo<span class="w"> </span>lvreduce<span class="w"> </span>-r<span class="w"> </span>-L<span class="w"> </span>600M<span class="w"> </span>/dev/vgdatos/lvdocs
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>$<span class="w"> </span>sudo<span class="w"> </span>mount<span class="w"> </span>/datos/docs
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>$<span class="w"> </span>df<span class="w"> </span>-h<span class="w"> </span>/datos/docs<span class="w"> </span><span class="p">;</span><span class="w"> </span>ls<span class="w"> </span>-l<span class="w"> </span>/datos/docs
+</code></pre></div>
+</details>
+<p><strong>5.</strong> ¿Qué pasaría si intentaras reducir <code>lvdocs</code> a 100 MB? ¿Y si lvdocs tuviera un sistema de archivos XFS?</p>
+<details class="success">
+<summary>Solución</summary>
+<p>A 100 MB no se puede: ocupa más (el fichero tiene 200 MB). <code>resize2fs</code> (o <code>lvreduce -r</code>) da un error y no hace nada. Si se redujera el volumen sin reducir antes el sistema de archivos, se perderían los datos. Con XFS no se puede reducir de ninguna manera: solo ampliar.</p>
+</details>
+<p><strong>6.</strong> Saca el disco <code>sdb</code> del grupo <code>vgdatos</code> sin perder datos.</p>
+<details class="success">
+<summary>Solución</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>pvs<span class="w">                         </span><span class="c1"># comprueba que sdc y sdd tienen sitio para lo que hay en sdb</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>$<span class="w"> </span>sudo<span class="w"> </span>pvmove<span class="w"> </span>/dev/sdb
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>$<span class="w"> </span>sudo<span class="w"> </span>vgreduce<span class="w"> </span>vgdatos<span class="w"> </span>/dev/sdb
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>$<span class="w"> </span>sudo<span class="w"> </span>pvremove<span class="w"> </span>/dev/sdb
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>$<span class="w"> </span>sudo<span class="w"> </span>pvs
+</code></pre></div>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../4-6-ordenes-lvm/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: 4.6 Órdenes de LVM">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                4.6 Órdenes de LVM
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../4-8-snapshots/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: 4.8 Instantáneas (snapshots)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                4.8 Instantáneas (snapshots)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.indexes", "navigation.footer", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
