@@ -1,0 +1,61 @@
+site_name: "ISO · Tema 4 · Gestión del almacenamiento en Linux"
+site_url: https://maysorribes.github.io/iso-tema4/
+site_description: Apuntes del Tema 4 de Implantación de Sistemas Operativos
+docs_dir: docs
+
+theme:
+  name: material
+  language: es
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.footer
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Modo oscuro
+    - scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.keys
+  - pymdownx.fancylists
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+extra_css:
+  - css/extra.css
+
+nav:
+  - Inicio: index.md
+  - Parte 1 · RAID:
+      - 4.1 Discos y particiones en Linux: 4-1-discos.md
+      - 4.2 Qué es RAID: 4-2-raid.md
+      - 4.3 Niveles de RAID: 4-3-niveles-raid.md
+      - 4.4 RAID por software con mdadm: 4-4-mdadm.md
+  - Parte 2 · LVM:
+      - 4.5 Qué es LVM: 4-5-lvm.md
+      - 4.6 Órdenes de LVM: 4-6-ordenes-lvm.md
+      - 4.7 Redimensionar volúmenes: 4-7-redimensionar.md
+      - 4.8 Instantáneas (snapshots): 4-8-snapshots.md
