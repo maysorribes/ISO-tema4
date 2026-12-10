@@ -59,3 +59,26 @@ nav:
       - 4.6 Órdenes de LVM: 4-6-ordenes-lvm.md
       - 4.7 Redimensionar volúmenes: 4-7-redimensionar.md
       - 4.8 Instantáneas (snapshots): 4-8-snapshots.md
+  # PRÁCTICAS: para mostrar una práctica, quita el # de su línea aquí
+  # y borra sus dos líneas del bloque exclude_docs del final.
+  # La línea "- Prácticas:" y la de "practicas/index.md" se descomentan
+  # con la primera práctica que muestres (y borra también la línea
+  # practicas/index.md de exclude_docs).
+  # - Prácticas:
+  #     - practicas/index.md
+  #     - "Práctica 1 · Presentación sobre RAID (grupo)": practicas/p1-raid-grupal.md
+  #     - "Práctica 2 · RAID por software": practicas/p2-raid.md
+  #     - "Práctica 3 · LVM": practicas/p3-lvm.md
+  #     - "Práctica 4 · Ampliar un volumen (opcional)": practicas/p4-lvm-ampliar.md
+
+# Prácticas ocultas: no se publican mientras estén en esta lista.
+exclude_docs: |
+  practicas/index.md
+  practicas/p1-raid-grupal.md
+  practicas/pdf/UT4_P1_RAID_Grupal.pdf
+  practicas/p2-raid.md
+  practicas/pdf/UT4_P2_RAID.pdf
+  practicas/p3-lvm.md
+  practicas/pdf/UT4_P3_LVM.pdf
+  practicas/p4-lvm-ampliar.md
+  practicas/pdf/UT4_P4_Ampliar_LVM.pdf
